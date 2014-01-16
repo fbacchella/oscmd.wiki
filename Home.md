@@ -1,4 +1,3 @@
-
 oscmd permet de s'interfacer avec l'API Amazon, que ce soit directement chez Amazon, ou chez Outscale.
 
 Il est écrit en python et utilise la librairie [boto](https://github.com/boto/boto).
@@ -7,17 +6,19 @@ L'URL du VCS est https://github.com/fbacchella/oscmd/.
 
 ## Installation
 
-oscmd utilise Distutils. Il suffit donc d'exécuter la commande :
+oscmd utilise Distutils. Il suffit donc d’exécuter la commande :
 
     cd .../oscmd && python setup.py install
 
 pour installer oscmd. Cette commande nécessite les droits `root`. Pour une installation par l’utilisateur, différentes solutions sont possibles :
 
     cd .../oscmd && python setup.py install --user
+
 qui installera dans `$HOME/.local`
 
 
     cd .../oscmd && python setup.py install --home=<dir>
+
 qui installera dans `$HOME/.local`
 
 Avec virtualenv, pour disposer d’un environnement dédié mais qui reste léger :
@@ -35,7 +36,7 @@ Pour faire tourner oscmd dans un environnement windows, il faut installer
   2. [Setuptools](https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py) 
   3. [Python for Windows extensions](http://sourceforge.net/projects/pywin32/files/)
 
-Il est alors possible d'installer oscmd selon l'une des procédures précédentes.
+Il est alors possible d’installer oscmd selon l'une des procédures précédentes.
 
 ## Règle d’usage
 
@@ -44,20 +45,20 @@ La ligne de commande d’oscmd respecte la syntaxe :
     oscmd [args] objet [ verbe] verbe [args]
 
 Objet correspond à un objet AWS : AMI, EIP, volume, instance,...
-Verbe correspond au type d'action que l'on souhaite réaliser sur cette objet : run, terminate, delete...
+Verbe correspond au type d'action que l’on souhaite réaliser sur cette objet : run, terminate, delete...
 
-Chaque élément peut être modifié selon l'ensemble des arguments qui le suivent immédiatement. De cette façon chaque élément possède son propre espace d'argument, sans risque de collision : le -x de AMI n'est pas le -x de EIP.
+Chaque élément peut être modifié selon l’ensemble des arguments qui le suivent immédiatement. De cette façon chaque élément possède son propre espace d’argument, sans risque de collision : le -x de AMI n'est pas le -x de EIP.
 
 Pour chaque élément la commande -h liste les éléments de niveau supérieur :
 ` oscmd -h ` renvoie la liste des objets, etc.
 
-### identification de l'objet
+### identification de l’objet
 
-En règle générale, les objets prennent un argument -i ou -n permettant d'identifier l'objet. Avec `-i`, il est identifié par son identifiant AWS, `-n` identifie l'objet par le nom, en général la valeur du tag `Name`.
+En règle générale, les objets prennent un argument `-i` ou `-n` permettant d'identifier l’objet. Avec `-i`, il est identifié par son identifiant AWS, `-n` identifie l'objet par le nom, en général la valeur du tag `Name`.
 
 ## Fichier de configuration
 
-boto peut utiliser un fichier de configure `$HOME/.boto`. L'élément racine (directement après l'appel de oscmd) prend l'argument -c pour spécifier un autre fichier de configuration. Il est possible de préciser le chemin du fichier de configuration dans la variable d'environnement `BOTO_CONFIG`.
+boto peut utiliser un fichier de configure `$HOME/.boto`. L’élément racine (directement après l’appel de oscmd) prend l'argument -c pour spécifier un autre fichier de configuration. Il est possible de préciser le chemin du fichier de configuration dans la variable d'environnement `BOTO_CONFIG`.
 
 Le fichier de configuration contient les clauses et sections suivantes :
  * [Boto]
@@ -81,14 +82,14 @@ Plus de détails sont disponible directement dans la documentation de boto : htt
 
 ## Options de base
 
-L'élément racine dispose des options suivantes :
+L’élément racine dispose des options suivantes :
  * *`-z | --zone= ZONE_NAME`* qui permet de choisir une zone de disponibilité différente de celle par défaut
  * *`-e | --endpoint= ENDPOINT`* qui permet de changer le host destination des appels d'API
  * *`-L | --listzone`*, qui génère une liste des zones de disponibilité pour cette région.
 
-Beaucoup d'objets gère le verbe `dump`, qui permet d'obtenir des informations détaillés. Donné avec un identifiant d'objet, il détail uniquement celui-ci. Si aucun n'est fournit tout les objets sont détaillés.
+Beaucoup d'objets gère le verbe `dump`, qui permet d'obtenir des informations détaillés. Donné avec un identifiant d’objet, il détail uniquement celui-ci. Si aucun n’est fournit tout les objets sont détaillés.
 
-De même le verbe `list` est fréquent, il permet d'obtenir une list des objets, selon un formatage qui peut être spécifié et et qui respect les règles de [de formatage de string](http://docs.python.org/2/library/stdtypes.html#string-formatting) de python. La chaine de formatage est appliqué à un dictionnaire contenant les attributs de l'objet. 
+De même le verbe `list` est fréquent, il permet d'obtenir une list des objets, selon un formatage qui peut être spécifié et et qui respect les règles [de formatage de string de python](http://docs.python.org/2/library/stdtypes.html#string-formatting). La chaine de formatage est appliqué à un dictionnaire contenant les attributs de l’objet. 
 
 ## L'objet ami
 
@@ -129,12 +130,12 @@ Les commandes suivantes correspondent directement aux argument de [RunInstances 
 Un fichier de template est un fichier yaml qui permet d'éviter des lignes de commandes trop longue et incompréhensible, il contient une association (map au sens yaml) qui permet de définir une série de valeur par défaut.
 Il peut prendre les élements suivants :
  * *`instance_type`* qui définit le type d'instance
- * *`security_groups`* une énumération yaml de groupes de sécurité, qui sera remplacé si un argument -S est donné
- * *`embedded_commands`* une énumération yaml de scripts de post-installation, qui sera remplacé si un argument -c est donné
- * *`local_facts`* une association (map) entre un fact local et sa valeur, l'argument -F ne remplace que sa clé, en laissant les autres intouchée
+ * *`security_groups`* une énumération yaml de groupes de sécurité, qui sera remplacé si un argument `-S` est donné
+ * *`embedded_commands`* une énumération yaml de scripts de post-installation, qui sera remplacé si un argument `-c` est donné
+ * *`local_facts`* une association (map) entre un fact local et sa valeur, l’argument -F ne remplace que sa clé, en laissant les autres intouchée
  * *`volume_size`*
  * *`elastic_ip`* prend une valeur booléen
-si l'une des clé ami_name ou ami_id est défini, les arguments d'objet `-n` ou `-i` ne sont plus nécessaires.
+si l'une des clé ami_name ou ami_id est défini, les arguments d’objet `-n` ou `-i` ne sont plus nécessaires.
 
 Cette commande prépare dans le champ user_data une série d'information encodé dans un objet mime une série d'objet et d'informations qui seront ensuite utilisé à la fin de l'installation pour préparer la machine.
 
@@ -142,13 +143,13 @@ En fonction du type d'objet, les actions adéquates sont
  * un rpm, qui sera automatiquement installé ;
  * un exécutable shell ou python sera automatiquement exécuté ;
  * un objet MIME de type multipart/mixed (extension .mime) sera extrait récursivement ;
- * un objet MIME de type text/plain, associé à un Content-Disposition sera extrait à l'emplacement précisé.
+ * un objet MIME de type text/plain, associé à un Content-Disposition sera extrait à l’emplacement précisé.
 
 ### share
 
-Le verbe `share` permet de donner l'accès d'une AMI à plusieurs utilisateurs.
+Le verbe `share` permet de donner l’accès d'une AMI à plusieurs utilisateurs.
 
- * *`-u | --users USERS`* donne une liste d'id d'utilisateurs pouvant accéder à cette AMI. La valeur par défaut de cette valeur est prise dans la clé share_users
+ * *`-u | --users USERS`* donne une liste d'id d’utilisateurs pouvant accéder à cette AMI. La valeur par défaut de cette valeur est prise dans la clé share_users
 
 ### list
 
@@ -161,7 +162,7 @@ Le verbe `list` permet d'énumérer les AMI accessibles.
 
 ## L'objet instance
 
-En plus des arguments usuels d'identification `-n` ou `-i`, l'objet instance permet l'identification avec l'argument `-s|--self` qui indique que l'instance à utiliser est celle sur laquelle la commande est lancée.
+En plus des arguments usuels d'identification `-n` ou `-i`, l'objet instance permet l’identification avec l’argument `-s|--self` qui indique que l’instance à utiliser est celle sur laquelle la commande est lancée.
 
 Il accepte les verbes :
   * console
@@ -180,7 +181,7 @@ Il accepte les verbes :
 
 ### terminate
 
-Le verbe `terminate` entraine la destruction d'une VM.
+Le verbe `terminate` entraine la destruction d’une VM.
 
 * *`-p | --purge`* entraine la suppression d'une Elastic IP associée ainsi que des volumes.
 
@@ -228,13 +229,13 @@ L'objet `snapshot` accepte les verbes
  * dump
  * summary
 
-## L'objet eip
+## L’objet eip
 
-L'identifiant utilisé pour cet objet est directement l'adresse IP. Il ne gère pas la notion de nom.
+L’identifiant utilisé pour cet objet est directement l'adresse IP. Il ne gère pas la notion de nom.
 
-## L'objet securitygroup
+## L’objet securitygroup
 
-L'objet `securitygroup` accepte les verbes
+L’objet `securitygroup` accepte les verbes
  * dump
  * create
  * list
