@@ -115,6 +115,7 @@ C'est une commande assez complexe, qui enrichie fortement la commande sous jacen
  * *`-F | --Fact= LOCAL_FACTS`* rajouter des faits statique à facter, qui peuvent être utilisé par puppet
  * *`-H | --hostname= HOSTNAME`* force le hostname courant de la machine ; cette information n'est pas persistante
  * *`-T | --template= TEMPLATE`* un fichier yaml de template qui permet de définir des valeurs par défaut pour des arguments
+ * *`-V | --variable= VARIABLES`* permet de définir une variable sous la forme `name=value` qui pourra être utilisé par un script inclut avec la commande -r
  * *`-r | --ressource= EMBEDDED_RESSOURCE`* rajoute cette ressource dans le champ user_data, en fonction du type de ressource, des actions automatiques peuvent être exécutés
  * *`-R | --ressources= RESSOURCES`* multi valué, permet de définir des chemins supplémentaires de ressources
  * *`-e | --elastic_ip`* permet l'auto-allocation d'une elastic ip
