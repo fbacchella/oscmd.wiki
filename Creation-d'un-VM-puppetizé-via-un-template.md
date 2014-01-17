@@ -45,7 +45,7 @@ Dans un répertoire `.../ressources` placer le fichier puppetize:
         puppet agent --no-daemonize --verbose --onetime
     fi
 
-Dans ce même répertoire, placé votre clé privé ssh (de préférence chiffré) dans un fichier rootsshkey.mime:
+Dans ce même répertoire, placer la clé privé ssh (de préférence chiffré) du compte root du serveur puppet dans un fichier rootsshkey.mime:
 
     Content-Type: multipart/mixed; boundary="===============4167197775032028261=="
     MIME-Version: 1.0
