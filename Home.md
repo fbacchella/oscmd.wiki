@@ -132,15 +132,22 @@ Un fichier de template est un fichier yaml qui permet d'éviter des lignes de co
 Il peut prendre les élements suivants :
  * *`instance_type`* qui définit le type d'instance
  * *`security_groups`* une énumération yaml de groupes de sécurité, qui sera remplacé si un argument `-S` est donné
- * *`embedded_commands`* une énumération yaml de scripts de post-installation, qui sera remplacé si un argument `-c` est donné
+ * *`ressource`* une énumération yaml de ressource à installer sur la VM
+ * *`ressources_dir`* une énumération yaml de  chemins de recherche des ressources
+ * *`variables`* une énumération yaml de variables d'environnement
  * *`local_facts`* une association (map) entre un fact local et sa valeur, l’argument -F ne remplace que sa clé, en laissant les autres intouchée
  * *`volume_size`*
  * *`elastic_ip`* prend une valeur booléen
+ * *`ami_name`* pour identifier l'AMI à utiliser par son nom
+ * *`ami_id `* pour identifier l'AMI à utiliser par son id
+
 si l'une des clé ami_name ou ami_id est défini, les arguments d’objet `-n` ou `-i` ne sont plus nécessaires.
 
-Cette commande prépare dans le champ user_data une série d'information encodé dans un objet mime une série d'objet et d'informations qui seront ensuite utilisé à la fin de l'installation pour préparer la machine.
+[Un exemple d'usage](https://github.com/fbacchella/oscmd/wiki/Creation-d'un-VM-puppetizé-via-un-template VM templated creation) est donné sur le wiki.
 
-En fonction du type d'objet, les actions adéquates sont
+Cette commande prépare dans le champ user_data une série d’informations et de ressources encodées dans un objet MIME qui seront ensuite utilisées à la fin de l'installation pour préparer la machine.
+
+En fonction du type de ressource, les actions adéquates sont
  * un rpm, qui sera automatiquement installé ;
  * un exécutable shell ou python sera automatiquement exécuté ;
  * un objet MIME de type multipart/mixed (extension .mime) sera extrait récursivement ;
