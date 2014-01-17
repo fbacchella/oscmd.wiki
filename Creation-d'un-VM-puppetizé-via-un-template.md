@@ -63,6 +63,6 @@ Dans ce même répertoire, placé votre clé privé ssh (de préférence chiffr�
 
 Il ne vous reste plus qu'a créer la VM avec la commande :
 
-    oscmd ami run -T .../osprod.yaml -t <instance.type> -n <hostname> -H <hostname>
+    oscmd ami run -T .../serveur.yaml -t <instance.type> -H <hostname>
 
-La vm est automatiquement crée, puppet téléchargé. L'exécution demandera le mot de déchiffrement du fichier /root/.ssh/id_rsa et rajoute automatiquement la machine dans la PKI puppet
+La vm est automatiquement crée, puppet téléchargé. L'exécution demandera le mot de déchiffrement du fichier /root/.ssh/id_rsa et rajoute automatiquement la machine dans la PKI puppet.
