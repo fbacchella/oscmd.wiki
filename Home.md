@@ -120,7 +120,7 @@ C'est une commande assez complexe, qui enrichie fortement la commande sous jacen
  * *`-R | --ressources= RESSOURCES`* multi valué, permet de définir des chemins supplémentaires de ressources
  * *`-e | --elastic_ip`* permet l'auto-allocation d'une elastic ip
  * *`-I | --private_ip= PRIVATE_IP_ADDRESS`* permet de définir l'adresse IP privée, sur une machine dans un VPC Amazone
- * *`-P | --profile= INSTANCE_PROFILE_ARN `*permet de définir le nom l'arn du profil d'instance IAM dans le cas d'une machine Amazon.
+ * *`-P | --profile= INSTANCE_PROFILE_ARN `*permet de définir le nom de l’arn du profil d'instance IAM dans le cas d'une machine Amazon.
 
 Les commandes suivantes correspondent directement aux argument de [RunInstances ](http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-RunInstances.html)
  * *`-t | --instance-type= INSTANCE`* défini le type d'instance
@@ -128,7 +128,7 @@ Les commandes suivantes correspondent directement aux argument de [RunInstances 
  * *`-S | --security_groups= SECURITY_GROUPS`* défini un group de sécurité, il peut être répété
  * *`-k | --key_name= KEY_NAME`* le nom de la clé ssh à autoriser.
 
-Un fichier de template est un fichier yaml qui permet d'éviter des lignes de commandes trop longue et incompréhensible, il contient une association (map au sens yaml) qui permet de définir une série de valeur par défaut.
+Un fichier de template est un fichier yaml qui permet d’éviter des lignes de commandes trop longue et incompréhensible, il contient une association (map au sens yaml) qui permet de définir une série de valeurs par défaut.
 Il peut prendre les élements suivants :
  * *`instance_type`* qui définit le type d'instance
  * *`security_groups`* une énumération yaml de groupes de sécurité, qui sera remplacé si un argument `-S` est donné
@@ -141,9 +141,9 @@ Il peut prendre les élements suivants :
  * *`ami_name`* pour identifier l'AMI à utiliser par son nom
  * *`ami_id `* pour identifier l'AMI à utiliser par son id
 
-si l'une des clé ami_name ou ami_id est défini, les arguments d’objet `-n` ou `-i` ne sont plus nécessaires.
+si l’une des clé ami_name ou ami_id est défini, les arguments d’objet `-n` ou `-i` ne sont plus nécessaires.
 
-[Un exemple d'usage](https://github.com/fbacchella/oscmd/wiki/Creation-d'un-VM-puppetizé-via-un-template VM templated creation) est donné sur le wiki.
+[Un exemple d’usage](https://github.com/fbacchella/oscmd/wiki/Creation-d'un-VM-puppetizé-via-un-template VM templated creation) est donné sur le wiki.
 
 Cette commande prépare dans le champ user_data une série d’informations et de ressources encodées dans un objet MIME qui seront ensuite utilisées à la fin de l'installation pour préparer la machine.
 
@@ -168,7 +168,7 @@ Le verbe `list` permet d'énumérer les AMI accessibles.
  * *`-o | --owner= OWNER`* restreint la liste des AMI à celle appartenant au compté donné, il utilise comme valeur par défaut la clé `owner` de la section `ami` si elle existe
  * *`-O | --noowner`* annule la valeur par défaut de l'option précédente
 
-## L'objet instance
+## L’objet instance
 
 En plus des arguments usuels d'identification `-n` ou `-i`, l'objet instance permet l’identification avec l’argument `-s|--self` qui indique que l’instance à utiliser est celle sur laquelle la commande est lancée.
 
@@ -206,7 +206,7 @@ Le verbe `console` permet de récupérer la console (série en générale) d'une
 
 * *`-f | --follow`* permet de continuer à suivre l'affichage de la console.
 
-## L'objet volume
+## L’objet volume
 
 L'objet `volume` accepte les verbes
  * dump
@@ -229,7 +229,7 @@ Le verbe `detach` détache un volume d'une instance.
 * *`-f | --forced `* force le détachement.
 
 
-## L'objet snapshot
+## L’objet snapshot
 
 L'objet `snapshot` accepte les verbes
  * delete
