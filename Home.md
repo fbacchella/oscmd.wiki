@@ -1,8 +1,8 @@
-oscmd permet de s'interfacer avec l'API Amazon, que ce soit directement chez Amazon, ou chez Outscale.
+oscmd permet de s'interfacer avec l’API Amazon, que ce soit directement chez Amazon, ou chez Outscale.
 
 Il est écrit en python et utilise la librairie [boto](https://github.com/boto/boto).
 
-L'URL du VCS est https://github.com/fbacchella/oscmd/.
+L’URL du VCS est https://github.com/fbacchella/oscmd/.
 
 ## Installation
 
@@ -26,7 +26,7 @@ Avec virtualenv, pour disposer d’un environnement dédié mais qui reste lége
     virtualenv --no-pip --never-download .../vmtools
     .../vmtools/bin/easy_install .../oscmd
 
-Si l'installation via l’une ou l'autre méthode annonce des erreurs de compilation de `ext/_yaml.c`, elles sont sans conséquences. 
+Si l’installation via l’une ou l’autre méthode annonce des erreurs de compilation de `ext/_yaml.c`, elles sont sans conséquences. 
 Dans tout les cas, l’outil oscmd sera alors installé dans `../${ROOTISNTALL}/bin/oscmd`
 
 ## Installation pour windows
@@ -36,7 +36,7 @@ Pour faire tourner oscmd dans un environnement windows, il faut installer
   2. [Setuptools](https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py) 
   3. [Python for Windows extensions](http://sourceforge.net/projects/pywin32/files/)
 
-Il est alors possible d’installer oscmd selon l'une des procédures précédentes.
+Il est alors possible d’installer oscmd selon l’une des procédures précédentes.
 
 ## Règle d’usage
 
@@ -54,11 +54,11 @@ Pour chaque élément la commande -h liste les éléments de niveau supérieur :
 
 ### identification de l’objet
 
-En règle générale, les objets prennent un argument `-i` ou `-n` permettant d'identifier l’objet. Avec `-i`, il est identifié par son identifiant AWS, `-n` identifie l'objet par le nom, en général la valeur du tag `Name`.
+En règle générale, les objets prennent un argument `-i` ou `-n` permettant d’identifier l’objet. Avec `-i`, il est identifié par son identifiant AWS, `-n` identifie l'objet par le nom, en général la valeur du tag `Name`.
 
 ## Fichier de configuration
 
-boto peut utiliser un fichier de configure `$HOME/.boto`. L’élément racine (directement après l’appel de oscmd) prend l'argument -c pour spécifier un autre fichier de configuration. Il est possible de préciser le chemin du fichier de configuration dans la variable d'environnement `BOTO_CONFIG`.
+boto peut utiliser un fichier de configure `$HOME/.boto`. L’élément racine (directement après l’appel de oscmd) prend l'argument -c pour spécifier un autre fichier de configuration. Il est possible de préciser le chemin du fichier de configuration dans la variable d’environnement `BOTO_CONFIG`.
 
 Le fichier de configuration contient les clauses et sections suivantes :
  * [Boto]
@@ -66,17 +66,17 @@ Le fichier de configuration contient les clauses et sections suivantes :
   * ec2_region_endpoint : le hostname qui servira à construire l'URL de l'API
   
  * [Account]
-  * id : l'account id
-  * email : l'email du propriétaire de l'account
+  * id : l’account id
+  * email : l’email du propriétaire de l’account
 
  * [Credentials]
-  * aws_access_key_id : l'ID clé d'API AWS
+  * aws_access_key_id : l'ID clé d’API AWS
   * aws_secret_access_key : le secret de la clé d'API AWS
   * key_file : le chemin de la clé ssh
   * key_name : le nom de la clé ssh configuré
   * user : le compte à utiliser lors d'une connexion ssh sur une instance.
 
-Chaque objet dispose d'une section où il peut récupérer les valeurs par défaut de son choix.
+Chaque objet dispose d’une section où il peut récupérer les valeurs par défaut de son choix.
 
 Plus de détails sont disponible directement dans la documentation de boto : http://boto.readthedocs.org/en/latest/boto_config_tut.html
 
@@ -87,13 +87,13 @@ L’élément racine dispose des options suivantes :
  * *`-e | --endpoint= ENDPOINT`* qui permet de changer le host destination des appels d'API
  * *`-L | --listzone`*, qui génère une liste des zones de disponibilité pour cette région.
 
-Beaucoup d'objets gère le verbe `dump`, qui permet d'obtenir des informations détaillés. Donné avec un identifiant d’objet, il détail uniquement celui-ci. Si aucun n’est fournit tout les objets sont détaillés.
+Beaucoup d’objets gère le verbe `dump`, qui permet d'obtenir des informations détaillés. Donné avec un identifiant d’objet, il détail uniquement celui-ci. Si aucun n’est fournit tout les objets sont détaillés.
 
 De même le verbe `list` est fréquent, il permet d'obtenir une list des objets, selon un formatage qui peut être spécifié et et qui respect les règles [de formatage de string de python](http://docs.python.org/2/library/stdtypes.html#string-formatting). La chaine de formatage est appliqué à un dictionnaire contenant les attributs de l’objet. 
 
 ## L'objet ami
 
-L'objet ami accepte les verbes :
+L’objet ami accepte les verbes :
  * run
  * dump
  * list
@@ -105,25 +105,25 @@ L'objet ami accepte les verbes :
 
 Le verbe `run` permet de créer une instance à partir d'une AMI.
 
-C'est une commande assez complexe, qui enrichie fortement la commande sous jacente AWS :
- * *`-n | --name= NAME`* défini le nom de l'instance, c'est à dire qu'il posititionne le tag `Name`
+C’est une commande assez complexe, qui enrichie fortement la commande sous jacente AWS :
+ * *`-n | --name= NAME`* défini le nom de l’instance, c'est à dire qu’il posititionne le tag `Name`
  * *`-s | --volume_size= VOLUME_SIZE`* crée on volume de la taille indiqué en giga et lui affecte automatiquement un device sd, il sera nommé NAME/sdx
- * *`-i | --snap_id= SNAP_ID`* crée on volume à partir du snapshot indiqué  et lui affecte automatiquement un device sd, il sera nommé NAME/sdx
- * *`-U | --url= URL_COMMANDS`* défini une URL d'où sera extrait un script de poste installation
+ * *`-i | --snap_id= SNAP_ID`* crée on volume à partir du snapshot indiqué et lui affecte automatiquement un device sd, il sera nommé NAME/sdx
+ * *`-U | --url= URL_COMMANDS`* défini une URL d’où sera extrait un script de poste installation
  * *`-u | --user= USER`* le compte à utiliser pour la connexion de post-installation
  * *`-f | --key_file= KEY_FILE`* le fichier de la clé ssh à utiliser pour la connexion de post installation
  * *`-F | --Fact= LOCAL_FACTS`* rajouter des faits statique à facter, qui peuvent être utilisé par puppet
- * *`-H | --hostname= HOSTNAME`* force le hostname courant de la machine ; cette information n'est pas persistante
+ * *`-H | --hostname= HOSTNAME`* force le hostname courant de la machine ; cette information n’est pas persistante
  * *`-T | --template= TEMPLATE`* un fichier yaml de template qui permet de définir des valeurs par défaut pour des arguments
  * *`-V | --variable= VARIABLES`* permet de définir une variable sous la forme `name=value` qui pourra être utilisé par un script inclut avec la commande -r
  * *`-r | --ressource= EMBEDDED_RESSOURCE`* rajoute cette ressource dans le champ user_data, en fonction du type de ressource, des actions automatiques peuvent être exécutés
  * *`-R | --ressources= RESSOURCES`* multi valué, permet de définir des chemins supplémentaires de ressources
- * *`-e | --elastic_ip`* permet l'auto-allocation d'une elastic ip
+ * *`-e | --elastic_ip`* permet l'auto-allocation d’une elastic ip
  * *`-I | --private_ip= PRIVATE_IP_ADDRESS`* permet de définir l'adresse IP privée, sur une machine dans un VPC Amazone
- * *`-P | --profile= INSTANCE_PROFILE_ARN `*permet de définir le nom de l’arn du profil d'instance IAM dans le cas d'une machine Amazon.
+ * *`-P | --profile= INSTANCE_PROFILE_ARN `*permet de définir le nom de l’arn du profil d'instance IAM dans le cas d’une machine Amazon.
 
 Les commandes suivantes correspondent directement aux argument de [RunInstances ](http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-RunInstances.html)
- * *`-t | --instance-type= INSTANCE`* défini le type d'instance
+ * *`-t | --instance-type= INSTANCE`* défini le type d’instance
  * *`-p | --placement= PLACEMENT`* défini la zone de disponibilité
  * *`-S | --security_groups= SECURITY_GROUPS`* défini un group de sécurité, il peut être répété
  * *`-k | --key_name= KEY_NAME`* le nom de la clé ssh à autoriser.
@@ -157,7 +157,7 @@ En fonction du type de ressource, les actions adéquates sont
 
 Le verbe `share` permet de donner l’accès d'une AMI à plusieurs utilisateurs.
 
- * *`-u | --users USERS`* donne une liste d'id d’utilisateurs pouvant accéder à cette AMI. La valeur par défaut de cette valeur est prise dans la clé share_users
+ * *`-u | --users USERS`* donne une liste d’id d’utilisateurs pouvant accéder à cette AMI. La valeur par défaut de cette valeur est prise dans la clé share_users
 
 ### list
 
@@ -170,7 +170,7 @@ Le verbe `list` permet d'énumérer les AMI accessibles.
 
 ## L’objet instance
 
-En plus des arguments usuels d'identification `-n` ou `-i`, l'objet instance permet l’identification avec l’argument `-s|--self` qui indique que l’instance à utiliser est celle sur laquelle la commande est lancée.
+En plus des arguments usuels d’identification `-n` ou `-i`, l’objet instance permet l’identification avec l’argument `-s|--self` qui indique que l’instance à utiliser est celle sur laquelle la commande est lancée.
 
 Il accepte les verbes :
   * console
@@ -231,7 +231,7 @@ Le verbe `detach` détache un volume d'une instance.
 
 ## L’objet snapshot
 
-L'objet `snapshot` accepte les verbes
+L’objet `snapshot` accepte les verbes
  * delete
  * list
  * dump
@@ -239,7 +239,7 @@ L'objet `snapshot` accepte les verbes
 
 ## L’objet eip
 
-L’identifiant utilisé pour cet objet est directement l'adresse IP. Il ne gère pas la notion de nom.
+L’identifiant utilisé pour cet objet est directement l’adresse IP. Il ne gère pas la notion de nom.
 
 ## L’objet securitygroup
 
