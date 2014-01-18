@@ -1,6 +1,6 @@
-Cette exemple suppose qu'un serveur Puppet est déjà installé et accessible.
+Cette exemple suppose qu’un serveur Puppet est déjà installé et accessible.
 
-# Création d'un template yaml
+# Création d’un template yaml
 
 Créer un fichier serveur.yaml avec le contenu suivant :
 
@@ -61,8 +61,8 @@ Dans ce même répertoire, placer la clé privé ssh (de préférence chiffré) 
     <le contenu de /root/.ssh/id_rsa> 
     --===============4167197775032028261==--
 
-Il ne vous reste plus qu'a créer la VM avec la commande :
+Il ne vous reste plus qu’à créer la VM avec la commande :
 
     oscmd ami run -T .../serveur.yaml -t <instance.type> -H <hostname>
 
-La vm est automatiquement crée, puppet téléchargé. L'exécution demandera le mot de déchiffrement du fichier /root/.ssh/id_rsa et rajoute automatiquement la machine dans la PKI puppet.
+La vm est automatiquement créée, puppet téléchargé. L'exécution demandera le mot de déchiffrement du fichier /root/.ssh/id_rsa si nécessaire et rajoute automatiquement la machine dans la PKI puppet.
