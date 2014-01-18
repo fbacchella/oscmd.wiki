@@ -18,6 +18,8 @@ Créer un fichier serveur.yaml avec le contenu suivant :
       - puppetmaster=<puppetmaster>
       - ssh_private_key=/root/.ssh/id_rsa
 
+la variable puppetmaster contient le nom du puppetmaster suivi éventuellement de :port, par exemple `puppetmaster.domain:8141`
+
 Dans un répertoire `.../ressources` placer le fichier puppetize:
 
     #!/bin/bash -e
