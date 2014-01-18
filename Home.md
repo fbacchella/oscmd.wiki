@@ -19,7 +19,7 @@ qui installera dans `$HOME/.local`
 
     cd .../oscmd && python setup.py install --home=<dir>
 
-qui installera dans `$HOME/.local`
+qui installera dans `<dir>`
 
 Avec virtualenv, pour disposer d’un environnement dédié mais qui reste léger :
 
@@ -42,7 +42,7 @@ Il est alors possible d’installer oscmd selon l'une des procédures précéden
 
 La ligne de commande d’oscmd respecte la syntaxe :
 
-    oscmd [args] objet [ verbe] verbe [args]
+    oscmd [args] objet [args] verbe [args]
 
 Objet correspond à un objet AWS : AMI, EIP, volume, instance,...
 Verbe correspond au type d'action que l’on souhaite réaliser sur cette objet : run, terminate, delete...
