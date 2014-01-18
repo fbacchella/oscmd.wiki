@@ -36,7 +36,8 @@ Dans un répertoire `.../ressources` placer le fichier puppetize:
     rpm --import http://yum.puppetlabs.com/RPM-GPG-KEY-puppetlabs
     yum install -y http://yum.puppetlabs.com/el/6/products/x86_64/puppetlabs-release-6-7.noarch.rpm
     yum makecache
-    yum -y install puppet && yum update -y
+    yum -y install puppet
+    yum update -y
     if [ -n "puppetmaster_host" ] ; then
         puppet agent --server=$puppetmaster_host --no-daemonize --verbose --onetime --color=false --masterport $puppetmaster_port --pluginsync true || true
         ssh -o StrictHostKeyChecking=no $puppetmaster_host puppet cert sign $(facter fqdn)
