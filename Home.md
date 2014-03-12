@@ -208,7 +208,7 @@ Le verbe `console` permet de récupérer la console (série en générale) d'une
 
 ### addvolume
 
-Le verbe `addvolume ` permet d'ajouter un volume à une instance, en créant le volume. Celui-ci peut être automatiquement attaché à un volume LVM existant.
+Le verbe `addvolume` permet de créer un volume EBS et de l'attacher à l'instance dans un même temps. Celui-ci peut être automatiquement concaténer à un volume LVM existant.
 
 * *`-n | --name= NAME`* le nom du volume, qui sera prefixé par `nom d'instance/`.
 * *`-s | --size= SIZE`* la taille en GiOctets.
