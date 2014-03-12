@@ -206,6 +206,15 @@ Le verbe `console` permet de récupérer la console (série en générale) d'une
 
 * *`-f | --follow`* permet de continuer à suivre l'affichage de la console.
 
+### addvolume
+
+Le verbe `addvolume ` permet d'ajouter un volume à une instance, en créant le volume. Celui-ci peut être automatiquement attaché à un volume LVM existant.
+
+* *`-n | --name= NAME`* le nom du volume, qui sera prefixé par `nom d'instance/`.
+* *`-s | --size= SIZE`* la taille en GiOctets.
+* *`-m | --mount= MOUNT`* le point de montage du volume LVM auquel attacher le nouveau volume EC2.
+* *`-d | --deviceid= DEVICEID`* un identifiant pouvant être utilisé par blkid pour identifier le volume LVM. Il est de la forme LABEL=... ou UUID=....
+
 ## L’objet volume
 
 L'objet `volume` accepte les verbes
