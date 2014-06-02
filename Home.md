@@ -260,6 +260,10 @@ L’objet `securitygroup` accepte les verbes
  * add_rule
  * remove_rule
 
+### dump
+
+ * *`-u | --used`* n’affiche que les securitygroup associés à au moins une instance.
+
 ### add_rule
 
 Ce verbe permet d’ajouter une ou plusieurs règles dans un groupe de sécurité.
