@@ -153,6 +153,8 @@ En fonction du type de ressource, les actions adéquates sont
  * un objet MIME de type multipart/mixed (extension .mime) sera extrait récursivement ;
  * un objet MIME de type text/plain, associé à un Content-Disposition sera extrait à l’emplacement précisé.
 
+L'option `volume_size` peut être suffixé par une unité SI pour préciser la taille. Elle peut prendre aussi une série d'options séparé par des virgules, par exemple : --volume_size=50,iops=500. De plus l'option `iops` configure automatiquement les paramètres comme `volume_type` et `ebs_optimized`.
+
 ### share
 
 Le verbe `share` permet de donner l’accès d'une AMI à plusieurs utilisateurs.
